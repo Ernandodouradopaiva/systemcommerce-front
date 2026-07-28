@@ -1,0 +1,40 @@
+---
+description: Procedimento obrigatório para alterações no SystemCommerce-front (projeto independente)
+alwaysApply: true
+---
+
+# SystemCommerce-front — orientação permanente
+
+Projeto independente. **Sem** acesso ao banco. Integração **somente** via HTTP (`VITE_API_URL`).
+
+Antes de **qualquer** alteração, siga a ordem abaixo.
+
+## Procedimento obrigatório
+
+1. Ler docs em `../DOCUMENTATION.md` (seções do front: arquitetura, rotas, permissões UI; e contratos da API se a tela consumir novos campos).
+2. Identificar impacto: **UI + integração HTTP** (regra comercial fica na API).
+3. Se a feature exigir regra/cálculo/status novo → **coordenar alteração na API primeiro**; o front só exibe o que a API devolver.
+4. Implementar telas/componentes + client HTTP; exibir totais/flags/saldos **oficiais da API**.
+5. Atualizar testes do front.
+6. Atualizar `../DOCUMENTATION.md` (seção afetada).
+7. Executar build e testes.
+
+## Proibido
+
+- Regra comercial no frontend (totais, troco, estoque, elegibilidade de status).
+- Confiar em valores calculados no navegador como fonte da verdade.
+- Concluir venda / confirmar pagamento / alterar estoque ou caixa “localmente”.
+- Acessar banco ou lógica JPA.
+- Avançar com testes falhando.
+- Declarar concluído sem validar o fluxo afetado.
+
+## Independência
+
+- Este repositório: React/TS, UI + HTTP.
+- API (`SystemCommerce-api`): projeto separado — fonte da verdade comercial.
+
+## Ordem mental rápida
+
+```
+docs → contrato HTTP da API → UI + client → testes → docs → build/test
+```

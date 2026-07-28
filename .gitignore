@@ -1,0 +1,16 @@
+dist
+coverage
+playwright-report
+test-results
+blob-report
+node_modules
+.DS_Store
+*.local
+.env
+.env.local
+.env.*.local
+.vscode/*
+!.vscode/extensions.json
+.idea
+*.log
+npm-debug.log*

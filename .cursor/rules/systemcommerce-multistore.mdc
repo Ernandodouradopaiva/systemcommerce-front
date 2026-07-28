@@ -1,0 +1,22 @@
+---
+description: Multiloja no front — contexto de loja via API, sem decidir autorização
+alwaysApply: true
+---
+
+# Multiloja — SystemCommerce-front (Prompt 85)
+
+Antes de nova tela/módulo, considere:
+
+1. A UI precisa de filtro/contexto de **loja**?
+2. O usuário pode ver mais de uma loja? (flags/listas **vêm da API**)
+3. Query keys / cache HTTP incluem a loja selecionada?
+4. Operação é ERP ou PDV na UX?
+
+## Regras
+
+- Frontend **não** decide autorização de loja; só exibe e envia o que a API validar.
+- Nunca assumir loja única na UI.
+- Cache/query keys devem considerar a loja ativa.
+- Isolamento e regras de negócio: responsabilidade da API.
+
+Docs: `../DOCUMENTATION.md` (seções `docs/MULTISTORE_*`, `docs/STORE_CONTEXT.md`).

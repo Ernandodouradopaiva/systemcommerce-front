@@ -1,0 +1,31 @@
+# Stack do frontend: Nginx servindo o build Vite
+# Independente do compose da API — aponte VITE_API_URL para a API acessível pelo browser.
+
+name: systemcommerce-front
+
+services:
+  front:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        VITE_API_URL: ${VITE_API_URL:-http://localhost:8080}
+        VITE_APP_NAME: ${VITE_APP_NAME:-SystemCommerce}
+    image: systemcommerce-front:local
+    container_name: systemcommerce-front
+    restart: unless-stopped
+    ports:
+      - "${FRONT_PORT:-3000}:8080"
+    networks:
+      - systemcommerce-front-net
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/healthz"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+
+networks:
+  systemcommerce-front-net:
+    name: systemcommerce-front-net
+    driver: bridge

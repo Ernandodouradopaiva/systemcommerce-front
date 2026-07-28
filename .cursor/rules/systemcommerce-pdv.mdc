@@ -1,0 +1,32 @@
+---
+description: Orientação permanente PDV no front — UI + HTTP, sem regra comercial
+alwaysApply: true
+---
+
+# PDV — SystemCommerce-front
+
+Telas `/pdv*`: captura de comandos, código de barras, exibição de valores **oficiais da API**, impressão, HTTP.
+Cache técnico temporário só para UI — **nunca** verdade comercial.
+
+## Antes de codificar
+
+1. Confirmar que a API já expõe o contrato (DTO/flags/totais).
+2. Impacto só em UI/rotas/client HTTP deste projeto.
+3. Se faltar regra, estoque, caixa, pagamento ou total → implementação na **API** primeiro.
+
+## Permitido
+
+- Captura de comandos e código de barras.
+- Exibir produtos e valores oficiais da API.
+- Interação do operador, impressão, HTTP.
+
+## Proibido (nunca)
+
+- Concluir venda apenas no frontend.
+- Calcular total ou troco oficiais no frontend.
+- Confirmar pagamento localmente.
+- Alterar estoque ou saldo de caixa no browser.
+- Armazenar PAN/CVV.
+- Duplicar regra comercial que já existe (ou deveria existir) na API.
+
+Referências em `../DOCUMENTATION.md`: `docs/PDV_RULES.md`, `docs/PDV_ARCHITECTURE.md`, seções de UI PDV do front.
